@@ -1,0 +1,194 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Karla:wght@400;700&display=swap');
+
+/* Warna untuk Tema */
+:root {
+  --background-color: #F5F5DC;
+  --card-color: #FFFEFA; 
+  --text-color: #3D352E; 
+  --border-color: #EAE0C8; 
+  --primary-button-bg: #A67B5B; 
+  --primary-button-text: #FFFFFF;
+  --secondary-button-text: #A67B5B;
+  --delete-button-bg: #C85E5E; 
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Karla', sans-serif; 
+  background-color: var(--background-color);
+  background-image: url('https://www.transparenttextures.com/patterns/notebook-dark.png');
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .note-item__title {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+}
+
+.note-app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.note-app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.note-app__header h1 {
+  font-size: 2.5rem;
+}
+
+.note-app__body h2 {
+  font-size: 1.75rem;
+  margin: 24px 0 16px 0;
+  color: var(--text-color);
+}
+
+.note-search input,
+.note-input input,
+.note-input textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-family: 'Karla', sans-serif;
+  font-size: 1rem;
+}
+
+.note-search input::placeholder,
+.note-input input::placeholder,
+.note-input textarea::placeholder {
+  color: #9e9385;
+}
+
+.note-input {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 48px;
+}
+
+.note-input__title__char-limit {
+  text-align: right;
+  font-size: 0.875rem;
+  color: #9e9385;
+  margin-bottom: 8px;
+}
+
+.note-input input {
+  margin-bottom: 12px;
+}
+
+.note-input textarea {
+  min-height: 175px;
+  resize: vertical;
+}
+
+.note-input button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-button-bg);
+  color: var(--primary-button-text);
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.note-input button:hover {
+  background-color: #8b654a;
+}
+
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.notes-list__empty-message {
+  color: #9e9385;
+}
+
+.note-item {
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05); /* Efek kertas bertumpuk */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.note-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08); /* Efek kertas terangkat */
+}
+
+.note-item__date {
+  font-size: 0.8rem;
+  color: #9e9385;
+  margin-bottom: 12px;
+}
+
+.note-item__body {
+  font-size: 1rem;
+  flex-grow: 1;
+}
+
+.note-item__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.note-item__delete-button,
+.note-item__archive-button {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.note-item__delete-button {
+  background-color: var(--delete-button-bg);
+  color: white;
+  border: 1px solid var(--delete-button-bg);
+}
+
+.note-item__delete-button:hover {
+  background-color: #b34a4a;
+}
+
+.note-item__archive-button {
+  background-color: transparent;
+  color: var(--secondary-button-text);
+  border: 1px solid var(--secondary-button-text);
+}
+
+.note-item__archive-button:hover {
+  background-color: var(--secondary-button-text);
+  color: var(--primary-button-text);
+}
